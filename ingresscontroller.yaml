@@ -1,0 +1,42 @@
+apiVersion: operator.openshift.io/v1
+kind: IngressController
+metadata:
+  namespace: openshift-ingress-operator
+spec:
+  nodePlacement:
+    nodeSelector:
+      matchLabels:
+        ingress: default
+        node-role.kubernetes.io/logging: ''
+  tuningOptions:
+    reloadInterval: 0s
+  clientTLS:
+    clientCA:
+      name: ''
+    clientCertificatePolicy: ''
+  unsupportedConfigOverrides: null
+  httpErrorCodePages:
+    name: ''
+  replicas: 3
+  httpEmptyRequestsPolicy: Respond
+  httpCompression: {}
+  logging:
+    access:
+      destination:
+        syslog:
+          address: 172.30.83.50
+          maxLength: 1024
+          port: 514
+        type: Syslog
+      httpCaptureHeaders:
+        request:
+          - maxLength: 100
+            name: Host
+          - maxLength: 256
+            name: user-agent
+          - maxLength: 50
+            name: X-Forwarded-For
+          - maxLength: 25
+            name: api_txno
+      httpLogFormat: '%ci|%cp|%Ts|%ft|%b|%s|%TR|%Tw|%Tc|%Tr|%Ta|%ST|%B|%CC|%CS|%ts|%ac|%fc|%bc|%sc|%rc|%sq|%bq|%[capture.req.method]|%[capture.req.hdr(0)]|%[capture.req.hdr(1)]|%[capture.req.hdr(2)]|%HP|%HQ|%ID|%[capture.req.hdr(3)]|%[capture.req.hdr(4)]|%[capture.req.hdr(5)]|%[capture.req.hdr(6)]|%[capture.req.hdr(7)]|%[capture.req.hdr(8)]|%[capture.res.hdr(0)]'
+      logEmptyRequests: Log
